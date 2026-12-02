@@ -78,7 +78,7 @@ section.block + section.block { border-top: 1px solid var(--rule); }
 figure { margin: 0; }
 figcaption { font-size: 14px; line-height: 1.5; color: var(--muted); margin-top: 10px; }
 .fig-white img { background: #fff; padding: 14px; aspect-ratio: auto; object-fit: contain; }
-figure.narrow { max-width: 560px; margin-inline: auto; }
+figure.narrow { margin-inline: auto; }
 .wide-fig, .prose + figure, .figrow + figure { margin-top: 28px; }
 
 /* News */
@@ -236,3 +236,46 @@ pre { background: var(--soft); border: 1px solid var(--rule); border-radius: 8px
 @media (max-width: 720px) { .cards.two { grid-template-columns: 1fr; } }
 
 .group { font: 600 16px/1.3 var(--sans); color: var(--accent); margin: 30px 0 4px; }
+
+figure.fig-white.wide {
+  width: min(1200px, 94vw);
+  max-width: 1600px;
+  /* Breaks out of a narrow parent column to actually make them bigger */
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.media-row {
+  display: flex;
+  align-items: stretch; /* forces both rounded boxes to the exact same height */
+  gap: 1.25rem;
+}
+
+.media-row .media {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem; /* tighten or set to 0 if you want zero inner border */
+}
+
+.media-row img {
+  width: 100%;
+  height: auto; /* kills the giant vertical whitespace */
+  display: block;
+}
+
+@media (max-width: 768px) {
+  figure.fig-white.wide {
+    width: 100%;
+    left: auto;
+    transform: none;
+  }
+  .media-row {
+    flex-direction: column;
+  }
+}
